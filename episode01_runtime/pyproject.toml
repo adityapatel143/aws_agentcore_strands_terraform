@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent"
+version = "0.1.0"
+# Selects the CodeZip Python runtime (highest allowed: 3.13).
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "bedrock-agentcore >= 1.18.1, < 2.0.0",
+    # Required: AgentCore starts CodeZip agents with opentelemetry-instrument.
+    "aws-opentelemetry-distro ~= 0.21.0",
+    "strands-agents >= 1.15.0, < 2.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.agentcore]
+entrypoint = "main.py"

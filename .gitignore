@@ -1,0 +1,30 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration (.env is yours; .env.memory/.env.gateway are written by Terraform)
+.env
+.env.*
+!.env.example
+
+# Terraform: state can contain secrets, keep it out of Git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.build/
+crash.log
+
+# Packaged archives from scripts/package_for_sharing.sh
+dist/
+
+# AgentCore CLI projects created during the episodes
+labs/*
+!labs/.gitkeep
+!labs/README.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

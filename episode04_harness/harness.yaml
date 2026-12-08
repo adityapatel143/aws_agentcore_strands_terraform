@@ -1,0 +1,52 @@
+# Episode 4 Harness configuration (AgentCore CLI format).
+# Copy over labs/PlaylistHarness/app/PlaylistHarness/harness.yaml, then `agentcore deploy`.
+# Reference: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html
+
+name: PlaylistHarness
+
+model:
+  bedrockModelConfig:
+    # Amazon Nova Pro (US geo profile); use eu./apac. prefixes outside US Regions.
+    modelId: us.amazon.nova-pro-v1:0
+
+# Uses system-prompt.md next to this file.
+
+# Least privilege: no shell or file tools. Only the planning tool is allowed.
+tools: []
+allowedTools:
+  - todo_write
+
+# Optional (Episode 4, part 2): connect the IAM-authorized Gateway from infra/gateway.
+# Replace the two settings above with the following, using HARNESS_GATEWAY_ARN
+# from .env.gateway:
+#
+# tools:
+#   - name: catalog
+#     type: agentcore_gateway
+#     config:
+#       agentCoreGateway:
+#         gatewayArn: <HARNESS_GATEWAY_ARN>
+# allowedTools:
+#   - todo_write
+#   - "@catalog/catalog___lookup_topic"
+
+skills: []
+
+# Managed memory, scoped per actorId passed by invoke.py.
+memory:
+  managedMemoryConfiguration:
+    strategies: [SEMANTIC, USER_PREFERENCE]
+    eventExpiryDuration: 30
+
+truncation:
+  strategy: sliding_window
+
+# Cost and runaway guards for every invocation.
+maxIterations: 10
+maxTokens: 4096
+timeoutSeconds: 120
+
+environmentVariables: {}
+
+tags:
+  project: agentcore-playlist
